@@ -1,127 +1,37 @@
-/* RobotForm.module.css */
+/* ================================================================
+   RobotForm.module.css — Formulario premium para sidebar
+   ================================================================ */
+
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
-.card {
-  font-family: 'IBM Plex Sans', sans-serif;
-  background: linear-gradient(160deg, #0f172a 0%, #0c1322 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-/* Header */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-}
-
-.headerLeft {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.headerDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
-}
-
-.headerTitle {
-  font-size: 13px;
-  font-weight: 600;
-  color: #cbd5e1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.headerIcon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.body {
-  padding: 20px;
+.form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-/* Inputs */
-.input {
-  width: 100%;
-  box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 7px;
-  padding: 10px 14px;
+  gap: 22px;
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 13px;
-  color: #e2e8f0;
-  outline: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.input::placeholder { color: #334155; }
-
-.input:focus {
-  border-color: rgba(59, 130, 246, 0.4);
-  background: rgba(59, 130, 246, 0.04);
-}
-
-.inputMono {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-}
-
-/* Field Groups */
-.fieldRow {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
+/* ── Grupos de campo ── */
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  flex: 1;
-  min-width: 160px;
-}
-
-.fieldGroupSmall {
-  max-width: 200px;
+  gap: 7px;
 }
 
 .label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  letter-spacing: 0.07em;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .required {
-  color: #3b82f6;
-  font-size: 13px;
+  color: #00c2ff;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -130,11 +40,64 @@
   font-style: italic;
   letter-spacing: 0.03em;
   text-transform: none;
-  color: #334155;
+  color: #1e2d3d;
   font-size: 10px;
 }
 
-/* Selectors Section */
+/* ── Inputs ── */
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid #1a2436;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: #1e2d3d;
+}
+
+.input:focus {
+  border-color: rgba(0, 194, 255, 0.35);
+  background: rgba(0, 194, 255, 0.04);
+  box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.06);
+}
+
+.inputMono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+
+/* ── Divider con label ── */
+.sectionDivider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.sectionDividerLine {
+  flex: 1;
+  height: 1px;
+  background: #111827;
+}
+
+.sectionDividerLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #1e2d3d;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Sección selectores ── */
 .selectorsSection {
   display: flex;
   flex-direction: column;
@@ -154,114 +117,116 @@
 }
 
 .sectionLabel {
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  letter-spacing: 0.07em;
+  font-size: 10px;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .selectorCount {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
-  color: #475569;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #334155;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #1a2436;
   border-radius: 4px;
-  padding: 2px 7px;
+  padding: 2px 6px;
 }
 
 .selectorsList {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
+/* ── Fila de selector individual ── */
 .selectorRow {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.selectorRow:hover .rowIndex {
-  color: #3b82f6;
-}
-
 .rowIndex {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
-  color: #2d3f55;
-  min-width: 24px;
-  text-align: right;
-  transition: color 0.15s ease;
+  color: #1e2d3d;
+  min-width: 20px;
+  text-align: center;
   user-select: none;
 }
 
-/* Buttons */
+/* ── Botones de selector ── */
 .btnAdd {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  color: #64748b;
-  font-size: 12px;
+  border: 1px solid #1a2436;
+  background: transparent;
+  color: #475569;
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 .btnAdd:hover {
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  background: rgba(0, 194, 255, 0.07);
+  border-color: rgba(0, 194, 255, 0.25);
+  color: #00c2ff;
 }
 
 .btnRemove {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #111827;
   background: transparent;
-  color: #334155;
+  color: #1e2d3d;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
   flex-shrink: 0;
+  padding: 0;
 }
 
 .btnRemove:hover {
-  background: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.2);
-  color: #f87171;
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(244, 63, 94, 0.2);
+  color: #f43f5e;
 }
 
-.footer {
-  padding: 14px 20px;
-  display: flex;
-  justify-content: flex-end;
-}
-
+/* ── Botón guardar ── */
 .btnSave {
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 9px 20px;
-  border-radius: 7px;
+  padding: 11px 20px;
+  border-radius: 8px;
   border: none;
-  background: #3b82f6;
+  background: linear-gradient(135deg, #00c2ff 0%, #006bff 100%);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  letter-spacing: 0.02em;
-  transition: all 0.15s ease;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+  margin-top: 4px;
+  box-shadow: 0 4px 16px rgba(0, 194, 255, 0.2);
 }
 
 .btnSave:hover {
-  background: #2563eb;
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 194, 255, 0.3);
+}
+
+.btnSave:active {
+  transform: translateY(0);
 }

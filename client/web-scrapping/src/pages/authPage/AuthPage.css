@@ -1,0 +1,723 @@
+/* ================================================================
+   AuthPage.css — Diseño basado en los mockups proporcionados
+   Space Grotesk + Glass Card + Grid bg + Neon Blue #258cf4
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+    --primary: #258cf4;
+    --primary-90: rgba(37, 140, 244, 0.9);
+    --primary-10: rgba(37, 140, 244, 0.1);
+    --primary-05: rgba(37, 140, 244, 0.05);
+    --primary-glow: rgba(37, 140, 244, 0.6);
+    --bg-login: #0a0f14;
+    --bg-reg: #101922;
+    --card-dark: #182634;
+    --border-dark: #314d68;
+    --slate-100: #f1f5f9;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: rgba(100, 116, 139, 0.6);
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PAGE WRAPPER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.authPage {
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ── Login bg: líneas de grid ── */
+.authPage.modeLogin {
+    background-color: var(--bg-login);
+    background-image:
+        linear-gradient(to right, rgba(37, 140, 244, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 140, 244, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ── Register bg: puntos ── */
+.authPage.modeRegister {
+    background-color: var(--bg-reg);
+    background-image: radial-gradient(circle at 2px 2px, #314d68 1px, transparent 0);
+    background-size: 40px 40px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HEADER / NAVBAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.authNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 80px;
+    z-index: 10;
+    position: relative;
+}
+
+.authNav.bordered {
+    border-bottom: 1px solid var(--border-dark);
+    background: rgba(16, 25, 36, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    padding: 16px 48px;
+}
+
+.navBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navIconBox {
+    padding: 8px;
+    background: var(--primary-10);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navIcon {
+    color: var(--primary);
+    font-size: 28px !important;
+}
+
+.navIconSvg {
+    width: 32px;
+    height: 32px;
+    color: var(--primary);
+}
+
+.navBrandName {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f1f5f9;
+}
+
+.navLink {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--slate-400);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.navLink:hover {
+    color: var(--primary);
+}
+
+.navRight {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navHint {
+    font-size: 14px;
+    color: var(--slate-400);
+}
+
+.navBtnOutline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    height: 40px;
+    min-width: 100px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    background: transparent;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.navBtnOutline:hover {
+    background: var(--primary-10);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MAIN AREA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.authMain {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Blobs decorativos */
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+}
+
+.glowCenter {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: rgba(37, 140, 244, 0.1);
+}
+
+.glowTopLeft {
+    top: 25%;
+    left: 25%;
+    width: 384px;
+    height: 384px;
+    background: rgba(37, 140, 244, 0.1);
+}
+
+.glowBottomRight {
+    bottom: 25%;
+    right: 25%;
+    width: 384px;
+    height: 384px;
+    background: rgba(37, 140, 244, 0.05);
+    filter: blur(100px);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LOGIN CARD (glass)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.loginCard {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(16, 25, 34, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(37, 140, 244, 0.2);
+    box-shadow: 0 0 40px rgba(37, 140, 244, 0.1);
+    border-radius: 12px;
+    padding: 40px;
+}
+
+.loginCardTitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.loginCardSubtitle {
+    font-size: 14px;
+    color: var(--slate-400);
+    margin: 0 0 32px;
+    text-align: center;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REGISTER CARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.regWrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 520px;
+}
+
+.regTitle {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 12px;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.regSubtitle {
+    font-size: 16px;
+    color: var(--slate-400);
+    margin: 0 0 40px;
+    text-align: center;
+}
+
+.regCard {
+    background: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FORM ELEMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.authForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fieldRow2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 480px) {
+    .fieldRow2 {
+        grid-template-columns: 1fr;
+    }
+
+    .authNav {
+        padding: 16px 20px;
+    }
+
+    .authNav.bordered {
+        padding: 12px 20px;
+    }
+
+    .loginCard {
+        padding: 28px 20px;
+    }
+
+    .regCard {
+        padding: 24px 16px;
+    }
+}
+
+.fGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fLabel {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--slate-300);
+    margin-left: 2px;
+}
+
+.fLabelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fForgot {
+    font-size: 12px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.fForgot:hover {
+    text-decoration: underline;
+}
+
+.inputWrap {
+    position: relative;
+}
+
+.inputWrap .iIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--slate-500);
+    font-size: 20px !important;
+    pointer-events: none;
+    transition: color 0.15s;
+}
+
+.inputWrap:focus-within .iIcon {
+    color: var(--primary);
+}
+
+.fInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px 14px 44px;
+    background: rgba(10, 15, 20, 0.5);
+    border: 1px solid var(--slate-700);
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    color: var(--slate-100);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.modeRegister .fInput {
+    background: var(--bg-reg);
+    border-color: var(--border-dark);
+}
+
+.fInput::placeholder {
+    color: var(--slate-600);
+}
+
+.fInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37, 140, 244, 0.2);
+}
+
+/* Eye button dentro del input de contraseña */
+.eyeBtn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--slate-400);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+    font-size: 20px !important;
+}
+
+.eyeBtn:hover {
+    color: var(--primary);
+}
+
+/* Input con espacio para el eye button */
+.fInputPass {
+    padding-right: 44px;
+}
+
+/* ── Checkbox ── */
+.checkRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 4px 2px;
+}
+
+.fCheckbox {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border-radius: 4px;
+    border: 1px solid var(--slate-700);
+    background: rgba(10, 15, 20, 0.5);
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.checkLabel {
+    font-size: 13px;
+    color: var(--slate-400);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.checkLabel a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.checkLabel a:hover {
+    text-decoration: underline;
+}
+
+/* ── Error / Success ── */
+.alertBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: fadeIn 0.2s ease;
+}
+
+.alertError {
+    background: rgba(244, 63, 94, 0.08);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    color: #f87171;
+}
+
+.alertSuccess {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.alertIcon {
+    font-size: 18px !important;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Botón principal ── */
+.btnPrimary {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s, box-shadow 0.2s, transform 0.1s;
+    box-shadow: 0 8px 24px rgba(37, 140, 244, 0.3);
+}
+
+.btnPrimary:hover:not(:disabled) {
+    background: var(--primary-90);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btnPrimary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btnPrimary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btnArrow {
+    font-size: 20px !important;
+    transition: transform 0.2s;
+}
+
+.btnPrimary:hover:not(:disabled) .btnArrow {
+    transform: translateX(4px);
+}
+
+/* Spinner inline */
+.btnSpinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DIVIDER "Or sign up with"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.dividerRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0 20px;
+}
+
+.dividerLine {
+    flex: 1;
+    height: 1px;
+    background: var(--border-dark);
+}
+
+.dividerText {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate-400);
+    white-space: nowrap;
+}
+
+/* Social buttons */
+.socialGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.socialBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate-100);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.socialBtn:hover {
+    background: rgba(49, 77, 104, 0.3);
+}
+
+.socialIcon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.socialIconInvert {
+    filter: invert(1);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CARD BOTTOM (switch mode)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.cardBottom {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    text-align: center;
+    font-size: 14px;
+    color: var(--slate-400);
+}
+
+.cardBottomLink {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    margin-left: 4px;
+    background: none;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+}
+
+.cardBottomLink:hover {
+    text-decoration: underline;
+}
+
+.regNote {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--slate-500);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.authFooter {
+    padding: 24px 80px;
+    z-index: 10;
+    position: relative;
+}
+
+.authFooter.centered {
+    text-align: center;
+}
+
+.authFooter.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--border-dark);
+    flex-wrap: wrap;
+}
+
+.footerIcons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 12px;
+}
+
+.footerIconLink {
+    color: var(--slate-500);
+    text-decoration: none;
+    display: flex;
+    transition: color 0.15s;
+}
+
+.footerIconLink:hover {
+    color: var(--slate-300);
+}
+
+.footerLinks {
+    display: flex;
+    gap: 24px;
+}
+
+.footerLinks a {
+    font-size: 14px;
+    color: var(--slate-500);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.footerLinks a:hover {
+    color: var(--primary);
+}
+
+.footerCopy {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #334155;
+}
+
+/* Elemento decorativo de fondo (registro) */
+.bgDecor {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 40px;
+    opacity: 0.07;
+    pointer-events: none;
+    user-select: none;
+}
+
+.bgDecorIcon {
+    font-size: 280px !important;
+    color: var(--primary);
+    line-height: 1;
+}

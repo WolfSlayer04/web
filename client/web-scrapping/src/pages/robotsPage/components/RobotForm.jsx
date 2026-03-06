@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { createRobot } from "../../../features/robots/robotSlice";
-import { Plus, X, Save, LayoutGrid } from "lucide-react";
-// Importación del módulo de estilos
+import { Plus, X, Save } from "lucide-react";
 import styles from "../css/RobotForm.module.css";
+import AmazonPreviewSelector from "./AmazonPreviewSelector";
 
-const RobotForm = ({ onClose }) => {
+const RobotForm = () => {
   const dispatch = useDispatch();
 
   const [formData, setFormData] = useState({
@@ -20,9 +20,9 @@ const RobotForm = ({ onClose }) => {
   };
 
   const handleSelectorChange = (index, e) => {
-    const newSelectors = [...formData.selectors];
-    newSelectors[index][e.target.name] = e.target.value;
-    setFormData({ ...formData, selectors: newSelectors });
+    const updated = [...formData.selectors];
+    updated[index][e.target.name] = e.target.value;
+    setFormData({ ...formData, selectors: updated });
   };
 
   const addSelector = () => {
@@ -33,199 +33,167 @@ const RobotForm = ({ onClose }) => {
   };
 
   const removeSelector = (index) => {
-    const newSelectors = formData.selectors.filter((_, i) => i !== index);
-    setFormData({ ...formData, selectors: newSelectors });
+    setFormData({
+      ...formData,
+      selectors: formData.selectors.filter((_, i) => i !== index),
+    });
   };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   if (
-  //     !formData.name ||
-  //     !formData.url ||
-  //     formData.selectors.some((s) => !s.field_name || !s.css_selector)
-  //   ) {
-  //     alert("Por favor, rellena todos los campos obligatorios");
-  //     return;
-  //   }
-  //   try {
-  //     await dispatch(createRobot(formData)).unwrap();
-  //     alert("Robot creado con éxito");
-  //     if (onClose) onClose();
-  //   } catch (err) {
-  //     console.error("Error al crear:", err);
-  //   }
-  // };
+  /** Recibe los selectores del AmazonPreviewSelector y los aplica al form */
+  const handlePreviewApply = (chosen) => {
+    setFormData((prev) => ({ ...prev, selectors: chosen }));
+  };
 
-const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // LOG PARA DEPURACIÓN: Ver el estado exacto antes de validar
-    console.group("🚀 Preparando envío de Robot");
-    console.log("Datos generales:", { 
-      name: formData.name, 
-      url: formData.url, 
-      cron: formData.cron_expression 
-    });
-    console.table(formData.selectors); // Muestra los selectores en una tabla limpia
-    console.groupEnd();
 
     if (
       !formData.name ||
       !formData.url ||
       formData.selectors.some((s) => !s.field_name || !s.css_selector)
     ) {
-      console.warn("⚠️ Validación fallida: Hay campos vacíos");
-      alert("Por favor, rellena todos los campos obligatorios");
+      alert("Rellena todos los campos obligatorios");
       return;
     }
 
     try {
-      console.log("📡 Despachando acción createRobot...");
       await dispatch(createRobot(formData)).unwrap();
-      alert("Robot creado con éxito");
-      if (onClose) onClose();
+      // Resetear formulario
+      setFormData({
+        name: "",
+        url: "",
+        cron_expression: "",
+        selectors: [{ field_name: "", css_selector: "" }],
+      });
     } catch (err) {
-      console.error("❌ Error en la comunicación con el backend:", err);
+      console.error("❌ Error al crear robot:", err);
+      alert("Error al guardar el robot.");
     }
   };
 
-
-
-
   return (
-    <div className={styles.card}>
-      {/* Header */}
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <div className={styles.headerDot} />
-          <span className={styles.headerTitle}>Configurar nuevo extractor</span>
+    <form onSubmit={handleSubmit} className={styles.form}>
+
+      {/* ── Nombre del robot ── */}
+      <div className={styles.fieldGroup}>
+        <label className={styles.label}>
+          Nombre del robot <span className={styles.required}>*</span>
+        </label>
+        <input
+          className={styles.input}
+          name="name"
+          placeholder="Ej. Monitor de Precios Amazon"
+          value={formData.name}
+          onChange={handleChange}
+          required
+          autoComplete="off"
+        />
+      </div>
+
+      {/* ── URL ── */}
+      <div className={styles.fieldGroup}>
+        <label className={styles.label}>
+          URL de destino <span className={styles.required}>*</span>
+        </label>
+        <input
+          className={`${styles.input} ${styles.inputMono}`}
+          name="url"
+          placeholder="https://amazon.com/dp/..."
+          value={formData.url}
+          onChange={handleChange}
+          required
+          autoComplete="off"
+        />
+      </div>
+
+      {/* ── Preview inteligente de Amazon ── */}
+      <AmazonPreviewSelector
+        url={formData.url}
+        onApply={handlePreviewApply}
+      />
+
+      {/* ── Expresión Cron ── */}
+      <div className={styles.fieldGroup}>
+        <label className={styles.label}>
+          Cron expression
+          <span className={styles.optional}> (opcional)</span>
+        </label>
+        <input
+          className={`${styles.input} ${styles.inputMono}`}
+          name="cron_expression"
+          placeholder="0 12 * * *"
+          value={formData.cron_expression}
+          onChange={handleChange}
+        />
+      </div>
+
+      {/* ── Divider ── */}
+      <div className={styles.sectionDivider}>
+        <div className={styles.sectionDividerLine} />
+        <span className={styles.sectionDividerLabel}>Selectores CSS</span>
+        <div className={styles.sectionDividerLine} />
+      </div>
+
+      {/* ── Selectores ── */}
+      <div className={styles.selectorsSection}>
+        <div className={styles.selectorsSectionHeader}>
+          <div className={styles.selectorsSectionLeft}>
+            <span className={styles.sectionLabel}>Campos</span>
+            <span className={styles.selectorCount}>{formData.selectors.length}</span>
+          </div>
+          <button type="button" onClick={addSelector} className={styles.btnAdd}>
+            <Plus size={12} />
+            Añadir
+          </button>
         </div>
-        <div className={styles.headerIcon}>
-          <LayoutGrid size={14} color="#475569" />
+
+        <div className={styles.selectorsList}>
+          {formData.selectors.map((sel, i) => (
+            <div key={i} className={styles.selectorRow}>
+              <span className={styles.rowIndex}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+
+              <input
+                className={styles.input}
+                name="field_name"
+                placeholder="Campo (ej. precio)"
+                value={sel.field_name}
+                onChange={(e) => handleSelectorChange(i, e)}
+                style={{ flex: 1, minWidth: 0 }}
+              />
+
+              <input
+                className={`${styles.input} ${styles.inputMono}`}
+                name="css_selector"
+                placeholder=".css-selector"
+                value={sel.css_selector}
+                onChange={(e) => handleSelectorChange(i, e)}
+                style={{ flex: 1, minWidth: 0 }}
+              />
+
+              {formData.selectors.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeSelector(i)}
+                  className={styles.btnRemove}
+                  title="Eliminar"
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className={styles.divider} />
+      {/* ── Guardar ── */}
+      <button type="submit" className={styles.btnSave}>
+        <Save size={15} />
+        Guardar Robot
+      </button>
 
-      <form onSubmit={handleSubmit}>
-        <div className={styles.body}>
-          {/* Row: Nombre + URL */}
-          <div className={styles.fieldRow}>
-            <div className={styles.fieldGroup}>
-              <label className={styles.label}>
-                Nombre del robot
-                <span className={styles.required}>*</span>
-              </label>
-              <input
-                className={styles.input}
-                name="name"
-                placeholder="Ej. Extractor de Noticias"
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className={styles.fieldGroup}>
-              <label className={styles.label}>
-                URL de destino
-                <span className={styles.required}>*</span>
-              </label>
-              <input
-                className={`${styles.input} ${styles.inputMono}`}
-                name="url"
-                placeholder="https://ejemplo.com"
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className={`${styles.fieldGroup} ${styles.fieldGroupSmall}`}>
-              <label className={styles.label}>
-                Expresión Cron
-                <span className={styles.optional}>opcional</span>
-              </label>
-              <input
-                className={`${styles.input} ${styles.inputMono}`}
-                name="cron_expression"
-                placeholder="0 12 * * *"
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          {/* Selectors Section */}
-          <div className={styles.selectorsSection}>
-            <div className={styles.selectorsSectionHeader}>
-              <div className={styles.selectorsSectionLeft}>
-                <span className={styles.sectionLabel}>Selectores CSS</span>
-                <span className={styles.selectorCount}>
-                  {formData.selectors.length}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={addSelector}
-                className={styles.btnAdd}
-              >
-                <Plus size={13} />
-                Añadir campo
-              </button>
-            </div>
-
-            <div className={styles.selectorsList}>
-              {formData.selectors.map((selector, index) => (
-                <div
-                  key={index}
-                  className={styles.selectorRow}
-                >
-                  <div className={styles.rowIndex}>
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-
-                  <input
-                    className={styles.input}
-                    name="field_name"
-                    placeholder="Nombre del campo (ej. precio)"
-                    value={selector.field_name}
-                    onChange={(e) => handleSelectorChange(index, e)}
-                    style={{ flex: 1 }} // Único estilo inline mantenido para layout dinámico
-                  />
-
-                  <input
-                    className={`${styles.input} ${styles.inputMono}`}
-                    name="css_selector"
-                    placeholder=".selector-css"
-                    value={selector.css_selector}
-                    onChange={(e) => handleSelectorChange(index, e)}
-                    style={{ flex: 1 }}
-                  />
-
-                  {formData.selectors.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => removeSelector(index)}
-                      className={styles.btnRemove}
-                      title="Eliminar selector"
-                    >
-                      <X size={13} />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className={styles.divider} />
-        <div className={styles.footer}>
-          <button type="submit" className={styles.btnSave}>
-            <Save size={15} />
-            Guardar robot
-          </button>
-        </div>
-      </form>
-    </div>
+    </form>
   );
 };
 

@@ -1,17 +1,46 @@
-import { X, CheckCircle2 } from "lucide-react";
+import { X, CheckCircle2, ExternalLink } from "lucide-react";
 import styles from "../css/ExecutionModal.module.css";
 
 const ExecutionModal = ({ results, onClose }) => {
   if (!results) return null;
 
-  // ✅ Función para detectar imagen
+  /**
+   * Los valores se guardaron en Supabase como JSON.stringify({ titulo, url })
+   * o como strings simples. Esta función los parsea de forma segura.
+   */
+  const parseValue = (raw) => {
+    if (typeof raw !== "string") return { titulo: String(raw ?? ""), url: null };
+    try {
+      const parsed = JSON.parse(raw);
+      if (typeof parsed === "object" && parsed !== null) {
+        return {
+          titulo: parsed.titulo ?? "",
+          url: parsed.url ?? null,
+        };
+      }
+      return { titulo: raw, url: null };
+    } catch {
+      return { titulo: raw, url: null };
+    }
+  };
+
   const isImageUrl = (url) => {
     return (
       typeof url === "string" &&
-      (url.match(/\.(jpeg|jpg|gif|png|webp)$/i) ||
-        url.includes("media-amazon.com"))
+      (url.match(/\.(jpeg|jpg|gif|png|webp)/i) ||
+        url.includes("media-amazon.com") ||
+        url.includes("images-amazon.com") ||
+        url.includes("ssl-images-amazon"))
     );
   };
+
+  // Agrupar resultados por field_name para mostrar como secciones
+  const grouped = results.reduce((acc, item) => {
+    const key = item.field_name;
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(parseValue(item.value));
+    return acc;
+  }, {});
 
   return (
     <div className={styles.overlay}>
@@ -27,56 +56,53 @@ const ExecutionModal = ({ results, onClose }) => {
         </div>
 
         <div className={styles.content}>
-          <table className={styles.resultsTable}>
-            <thead>
-              <tr>
-                <th>Campo</th>
-                <th>Valor Extraído</th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.map((item, index) => {
-                const imageUrl = item?.value?.url;
+          {Object.entries(grouped).map(([fieldName, values]) => {
+            // Determinar si este campo es imagen
+            const firstVal = values[0];
+            const isImage = firstVal?.url && isImageUrl(firstVal.url);
 
-                return (
-                  <tr key={index}>
-                    <td className={styles.fieldName}>
-                      {item.field_name}
-                    </td>
+            return (
+              <div key={fieldName} className={styles.fieldSection}>
+                <div className={styles.fieldSectionLabel}>{fieldName}</div>
 
-                    <td className={styles.fieldValue}>
-                      {isImageUrl(imageUrl) ? (
-                        <div className={styles.imageContainer}>
-                          <img
-                            src={imageUrl}
-                            alt={item.field_name}
-                            className={styles.previewImage}
-                            style={{
-                              maxWidth: "100px",
-                              borderRadius: "4px",
-                            }}
-                          />
-                        </div>
-                      ) : (
-                        item.value?.titulo
-                      )}
-
-                      {imageUrl && !isImageUrl(imageUrl) && (
-                        <a
-                          href={imageUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={styles.link}
-                        >
-                          Ver enlace
-                        </a>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                {isImage ? (
+                  /* ── Mostrar imagen ── */
+                  <div className={styles.imageGrid}>
+                    {values.map((v, i) => (
+                      <img
+                        key={i}
+                        src={v.url}
+                        alt={fieldName}
+                        className={styles.previewImage}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  /* ── Mostrar texto / links ── */
+                  <div className={styles.valueList}>
+                    {values.map((v, i) => (
+                      <div key={i} className={styles.valueRow}>
+                        {v.titulo && (
+                          <span className={styles.valueText}>{v.titulo}</span>
+                        )}
+                        {v.url && !isImageUrl(v.url) && (
+                          <a
+                            href={v.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={styles.link}
+                          >
+                            <ExternalLink size={11} />
+                            Ver enlace
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <div className={styles.footer}>

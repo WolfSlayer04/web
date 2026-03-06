@@ -9,14 +9,18 @@ import {
 } from "../controllers/robot.controller.js";
 
 import { executeRobotController } from "../controllers/execute.controller.js";
+import { authMiddleware } from "../../../middleware/authMiddleware.js";
 
 const router = express.Router();
 
+// Todas las rutas requieren auth
+router.use(authMiddleware);
+
 // 🚀 CRUD Robots
-router.post("/robots", createRobot);          // Crear robot
-router.get("/robots", getAllRobots);         // Listar todos
-router.get("/robots/:id", getRobotById);     // Obtener uno con selectores
-router.delete("/robots/:id", deleteRobot);   // Eliminar robot
+router.post("/robots", createRobot);
+router.get("/robots", getAllRobots);
+router.get("/robots/:id", getRobotById);
+router.delete("/robots/:id", deleteRobot);
 
 // 🖥 Ejecutar robot (Playwright scraping)
 router.get("/:id/execute", executeRobotController);

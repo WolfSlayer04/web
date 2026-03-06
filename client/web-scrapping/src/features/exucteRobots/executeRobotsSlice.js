@@ -42,8 +42,12 @@ const executionSlice = createSlice({
       })
       .addCase(executeRobot.rejected, (state, action) => {
         state.executing[action.meta.arg] = false;
-        state.error = action.payload.message;
+        const p = action.payload;
+        state.error = typeof p === "string"
+          ? p
+          : (p?.message || p?.error || action.error?.message || "Error al ejecutar");
       });
+
   },
 });
 

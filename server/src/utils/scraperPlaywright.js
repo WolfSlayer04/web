@@ -95,6 +95,22 @@ export const runScraperPlaywright = async (robot) => {
 
     const scrapedData = {};
 
+    // Campos que por naturaleza deben tener UN solo resultado
+    const SINGLE_VALUE_FIELDS = [
+      "precio", "price", "precio_original", "precio_tachado",
+      "nombre", "name", "titulo", "title",
+      "rating", "estrellas", "stars",
+      "marca", "brand",
+      "disponibilidad", "availability",
+      "num_reviews", "reviews",
+      "precio_original", "original_price",
+    ];
+
+    const isSingleField = (field_name) => {
+      const lower = field_name.toLowerCase();
+      return SINGLE_VALUE_FIELDS.some((k) => lower.includes(k));
+    };
+
     for (const selector of robot.selectors) {
 
       let { field_name, css_selector } = selector;
@@ -113,6 +129,40 @@ export const runScraperPlaywright = async (robot) => {
 
         console.log(`✅ Selector encontrado en ${loadTime}ms`);
 
+        // ── Si el campo debe ser único, solo tomamos el primer elemento ──
+        if (isSingleField(field_name)) {
+          const el = await page.$(css_selector);
+          if (!el) {
+            scrapedData[field_name] = [];
+            continue;
+          }
+
+          const tagName = await el.evaluate((e) => e.tagName.toLowerCase());
+
+          let result;
+
+          if (tagName === "img") {
+            const imageUrl =
+              (await el.getAttribute("data-old-hires")) ||
+              (await el.getAttribute("data-src")) ||
+              (await el.getAttribute("src"));
+            result = { titulo: "Imagen", url: imageUrl };
+          } else if (tagName === "a") {
+            const text = (await el.innerText().catch(() => "")) || (await el.textContent().catch(() => ""));
+            const href = await el.getAttribute("href");
+            result = { titulo: text?.trim() || "Sin texto", url: href };
+          } else {
+            // Fallback a textContent para elementos .a-offscreen que innerText devuelve vacío
+            const text = (await el.innerText().catch(() => "")) || (await el.textContent().catch(() => ""));
+            result = { titulo: text?.trim() || "Sin texto", url: null };
+          }
+
+          scrapedData[field_name] = [result];
+          console.log(`📌 [single] ${field_name}: ${result.titulo?.slice(0, 60)}`);
+          continue;
+        }
+
+        // ── Para campos multi-valor (bullet points, imágenes galería, etc.) ──
         const elements = await page.$$(css_selector);
 
         scrapedData[field_name] = await Promise.all(
@@ -179,6 +229,7 @@ export const runScraperPlaywright = async (robot) => {
       }
     }
 
+
     await browser.close();
 
     console.log("🏁 Scraping finalizado");
@@ -192,7 +243,7 @@ export const runScraperPlaywright = async (robot) => {
     try {
       await page.screenshot({ path: "scraper_error.png" });
       console.log("📸 Screenshot guardado: scraper_error.png");
-    } catch {}
+    } catch { }
 
     await browser.close();
 

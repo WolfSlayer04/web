@@ -1,34 +1,42 @@
 import axios from "axios";
 
 const api = axios.create({
-  // Ajusta la URL según el puerto donde corra tu backend (Node/Express)
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
+  headers: { "Content-Type": "application/json" },
 });
 
-// Interceptor para peticiones (Útil si añades autenticación después)
+/**
+ * Setter que el store llama al inicializarse y cada vez que el
+ * auth state cambia. Evita el import circular store ↔ axios.
+ */
+let _getToken = () => null;
+
+export const setTokenGetter = (fn) => {
+  _getToken = fn;
+};
+
+/**
+ * Interceptor de REQUEST — lee el token a través del getter lazy.
+ */
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("token");
+    const token = _getToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Interceptor para respuestas (Captura errores globales)
+/**
+ * Interceptor de RESPONSE — log de 401.
+ */
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Aquí podrías manejar errores 401 para cerrar sesión automáticamente
     if (error.response?.status === 401) {
-      console.error("No autorizado, redirigiendo al login...");
+      console.warn("⚠️ 401 — Token inválido o expirado");
     }
     return Promise.reject(error);
   }

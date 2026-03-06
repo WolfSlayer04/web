@@ -12,10 +12,11 @@ import {
 
 import { runScraperPlaywright } from "../../../utils/scraperPlaywright.js";
 
-export const executeRobotService = async (robotId) => {
-  // Obtener robot con selectores
-  const robot = await getRobotByIdRepo(robotId);
-  if (!robot) throw new Error("Robot no encontrado");
+export const executeRobotService = async (robotId, userId) => {
+  // Obtener robot con selectores — verificando que pertenece al usuario
+  const robot = await getRobotByIdRepo(robotId, userId);
+  if (!robot) throw new Error("Robot no encontrado o no tienes permisos");
+
 
   // Crear ejecución
   const execution = await createExecutionRepo(robot.id);
@@ -25,13 +26,19 @@ export const executeRobotService = async (robotId) => {
     const scrapedData = await runScraperPlaywright(robot);
 
     // Preparar resultados para la DB
+    // Los objetos { titulo, url } se serializan a string para la columna `value` (text en Supabase)
     const resultsToInsert = [];
     Object.entries(scrapedData).forEach(([field, values]) => {
       (values || []).forEach(value => {
+        const serializedValue =
+          typeof value === "object" && value !== null
+            ? JSON.stringify(value)
+            : String(value ?? "");
+
         resultsToInsert.push({
           execution_id: execution.id,
           field_name: field,
-          value
+          value: serializedValue
         });
       });
     });
